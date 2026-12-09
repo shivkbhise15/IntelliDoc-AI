@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# User data and local vector index
+/data/uploads/*
+!/data/uploads/.gitkeep
+/data/chroma_db/*
+!/data/chroma_db/.gitkeep
+/data/model_cache/*
+!/data/model_cache/.gitkeep
+
+# Generated benchmark reports may contain non-deterministic model output
+/docs/evaluation_results/*.json
+!/docs/evaluation_results/.gitkeep
+
+# Editors and operating systems
+.vscode/
+.idea/
+.codex/
+.DS_Store
+Thumbs.db

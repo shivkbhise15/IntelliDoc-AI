@@ -1,0 +1,100 @@
+{
+  "dataset_name": "IntelliDoc Field Guide QA v1",
+  "description": "A small synthetic corpus for repeatable retrieval and answer-quality checks.",
+  "documents": [
+    {
+      "filename": "intellidoc_field_guide.pdf",
+      "document_id": "evaluation-field-guide",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "Northwind Field Guide — Visitor and onboarding basics. The office is open Monday through Friday from 08:00 to 18:00 local time. New team members complete a safety briefing, receive an access badge, and attend a team introduction, in that order."
+        },
+        {
+          "page_number": 2,
+          "text": "Northwind Field Guide — Support and expenses. Remote support requests receive an initial response within two business days. Standard laptops have 16 GB of RAM; laptops for heavy computation have 32 GB of RAM. The meal expense limit is 75 US dollars per day. Employees submit expense reports within 10 calendar days of the purchase."
+        },
+        {
+          "page_number": 3,
+          "text": "Northwind Field Guide — Reliability. For a severe incident, notify the on-call engineer within 15 minutes of detection. Automated backups run every six hours and are retained for 30 days. The team performs a backup restoration drill once per month."
+        },
+        {
+          "page_number": 4,
+          "text": "Northwind Field Guide — Security and training. Account passwords must contain at least 14 characters, and multi-factor authentication is mandatory. Annual security training must be completed by September 30 each year."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What are the office opening hours and days?",
+      "expected_answer_keywords": ["Monday through Friday", "08:00", "18:00"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 1}],
+      "should_abstain": false
+    },
+    {
+      "id": "q02",
+      "question": "What steps does a new team member complete during onboarding?",
+      "expected_answer_keywords": ["safety briefing", "access badge", "team introduction"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 1}],
+      "should_abstain": false
+    },
+    {
+      "id": "q03",
+      "question": "How quickly does remote support respond?",
+      "expected_answer_keywords": ["two business days"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 2}],
+      "should_abstain": false
+    },
+    {
+      "id": "q04",
+      "question": "How much memory do standard and heavy-computation laptops have?",
+      "expected_answer_keywords": ["16 GB", "32 GB"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 2}],
+      "should_abstain": false
+    },
+    {
+      "id": "q05",
+      "question": "What is the daily meal limit, and when are expense reports due?",
+      "expected_answer_keywords": ["75 US dollars", "10 calendar days"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 2}],
+      "should_abstain": false
+    },
+    {
+      "id": "q06",
+      "question": "How soon must a severe incident be reported, and what is the backup schedule?",
+      "expected_answer_keywords": ["15 minutes", "every six hours", "30 days"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 3}],
+      "should_abstain": false
+    },
+    {
+      "id": "q07",
+      "question": "What password and sign-in rules apply?",
+      "expected_answer_keywords": ["14 characters", "multi-factor authentication"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 4}],
+      "should_abstain": false
+    },
+    {
+      "id": "q08",
+      "question": "By what date must annual security training be finished?",
+      "expected_answer_keywords": ["September 30"],
+      "expected_sources": [{"filename": "intellidoc_field_guide.pdf", "page_number": 4}],
+      "should_abstain": false
+    },
+    {
+      "id": "q09",
+      "question": "Which city is the company's headquarters in?",
+      "expected_answer_keywords": [],
+      "expected_sources": [],
+      "should_abstain": true
+    },
+    {
+      "id": "q10",
+      "question": "What is the current share price of Northwind?",
+      "expected_answer_keywords": [],
+      "expected_sources": [],
+      "should_abstain": true
+    }
+  ]
+}

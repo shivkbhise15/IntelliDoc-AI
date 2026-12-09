@@ -1,0 +1,61 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      UPLOAD_DIR: /app/data/uploads
+      CHROMA_DIR: /app/data/chroma_db
+      CHROMA_COLLECTION: ${CHROMA_COLLECTION:-document_chunks}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      MODEL_CACHE_DIR: /app/data/model_cache
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-250}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-50}
+      RETRIEVAL_TOP_K: ${RETRIEVAL_TOP_K:-5}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - uploads:/app/data/uploads
+      - chroma:/app/data/chroma_db
+      - model_cache:/app/data/model_cache
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 5m
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - frontend/app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    environment:
+      INTELLIDOC_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8501:8501"
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  chroma:
+  model_cache:
