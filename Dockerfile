@@ -12,8 +12,10 @@ RUN apt-get update \
     && useradd --create-home --uid 10001 appuser
 
 COPY backend/requirements.txt /app/requirements.txt
-RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir -r /app/requirements.txt
+# Embeddings run on CPU in this container; avoid downloading CUDA-enabled PyTorch.
+RUN python -m pip install --no-cache-dir --timeout 300 --retries 5 \
+    --index-url https://download.pytorch.org/whl/cpu "torch>=2.0,<3.0" \
+    && python -m pip install --no-cache-dir --timeout 300 --retries 5 -r /app/requirements.txt
 
 COPY backend/app /app/app
 COPY frontend /app/frontend
